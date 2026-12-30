@@ -1,11 +1,14 @@
 // /.netlify/functions/entradas
 // GET                                              → tickets de hoy + tipo de día (LJ / FINDE) + si la caja está cerrada
 // GET ?tarifas=1                                    → entradas que se pueden elegir al cobrar (normales, socio, invitación...)
+//                                                     y el precio de la cuota de socio (cuota_socio)
 // POST { tutor_id, nino_ids, metodo_pago, llegada_id?, tarifas?, nota?, tutor_apellidos? } → cobra la entrada y devuelve el ticket
 //      Los niños que no son de la familia del adulto van "representados": entonces el adulto tiene que tener apellidos
 //      (tutor_apellidos los guarda si aún no los tenía).
 //      tarifas: una por niño (null = la que toca). Si el total baja de lo que tocaba, la nota (motivo) es obligatoria.
 //                                                     (si viene de una llegada del enlace, la marca como cobrada)
+//      cuotas: [{ nino_id, numero_pulsera }] → además los hace socios del Kids Club (o renueva), en el mismo ticket.
+//      La entrada de hoy ya sale a precio de socio.
 // POST { accion:'anular', ticket_id, motivo }       → anula un ticket
 // POST { accion:'marcar_enviado', ticket_id }       → apunta que se envió por WhatsApp
 // POST { accion:'servicio', nino_id, tutor_id, codigo, metodo_pago, numero_pulsera } → cuota de socio o reposición de pulsera
@@ -72,7 +75,8 @@ exports.handler = async (event) => {
       const { data, error } = await supabase.from('tarifas').select('codigo, nombre, precio, orden')
         .eq('tipo', 'ENTRADA').eq('activo', true).order('orden');
       if (error) throw error;
-      return respuesta(200, { tarifas: data.map(t => ({ ...t, precio: Number(t.precio) })) });
+      const { data: cuota } = await supabase.from('tarifas').select('precio').eq('codigo', 'CUOTA_SOCIO').maybeSingle();
+      return respuesta(200, { tarifas: data.map(t => ({ ...t, precio: Number(t.precio) })), cuota_socio: cuota ? Number(cuota.precio) : null });
     }
 
     if (event.httpMethod === 'GET') {
@@ -157,13 +161,21 @@ exports.handler = async (event) => {
     // Tarifa elegida para cada niño (en el mismo orden); null = la que le toca
     const elegidas = Array.isArray(body.tarifas) ? body.tarifas : [];
     const tarifas = ninoIds.map((_, i) => (typeof elegidas[i] === 'string' && /^[A-Z0-9_]{2,40}$/.test(elegidas[i])) ? elegidas[i] : null);
-    const { data: ticketId, error } = await supabase.rpc('crear_ticket_entrada', {
+    // Niños que se hacen socios en este mismo cobro (uno por niño, con su pulsera)
+    const cuotas = [];
+    for (const c of Array.isArray(body.cuotas) ? body.cuotas : []) {
+      const id = Number(c?.nino_id);
+      if (id && !cuotas.some(x => x.id === id)) cuotas.push({ id, pulsera: texto(c.numero_pulsera, 30) || null });
+    }
+    const { data: ticketId, error } = await supabase.rpc('cobrar_entrada_y_cuotas', {
       p_tutor_id: tutorId,
       p_ninos: ninoIds,
       p_metodo: body.metodo_pago || null,
       p_usuario_id: usuario.id,
       p_tarifas: tarifas,
-      p_nota: texto(body.nota, 200)
+      p_nota: texto(body.nota, 200),
+      p_cuotas: cuotas.length ? cuotas.map(c => c.id) : null,
+      p_pulseras: cuotas.length ? cuotas.map(c => c.pulsera) : null
     });
     if (error) throw errorSql(error);
 

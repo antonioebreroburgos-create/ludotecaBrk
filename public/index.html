@@ -257,6 +257,35 @@
   .visita { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--tinta-suave); font-size: 15px; }
   .visita span:first-child { color: var(--tinta-suave); white-space: nowrap; }
 
+  /* ---------- Etapa 16: hacer socio al cobrar y apartado de socios ---------- */
+  .btn-club { display: block; width: 100%; margin-top: 2px; padding: 8px 12px; font: 700 17px var(--cond); text-align: left;
+    border: 2px dashed var(--mostaza); border-radius: 10px; background: #FFF8E6; }
+  .cuota-cobro { flex-basis: 100%; padding: 10px 12px; border: 2px solid var(--mostaza); border-radius: 10px; background: #FFF3D1; }
+  .cuota-cobro .cab { display: flex; justify-content: space-between; gap: 10px; font: 700 18px var(--cond); }
+  .cuota-cobro small { display: block; font-size: 14px; color: var(--tinta-suave); margin: 2px 0 6px; }
+  .cuota-cobro .campo { margin: 6px 0 4px; }
+  .cuota-cobro .enlace { margin: 2px 0 0; padding: 0; font-size: 15px; }
+  .socio-alta { margin-top: 4px; }
+  .socio-alta .campo { margin: 8px 0 0; }
+  .kpis.socios { grid-template-columns: 1fr 1fr; }
+  .kpi.atencion { border-color: var(--mostaza); background: #FFF3D1; }
+  .kpi.malo { border-color: var(--rojo); }
+  .socio { padding: 14px; margin-bottom: 10px; background: var(--papel-claro); border: 2px solid var(--borde); border-radius: 12px; }
+  .socio.CADUCA_PRONTO { border-color: var(--mostaza); }
+  .socio.CADUCADO { opacity: .85; border-style: dashed; }
+  .socio-cab { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .socio-cab b { font: 700 21px/1.15 var(--cond); }
+  .socio-cab small { display: block; font-size: 14px; color: var(--tinta-suave); }
+  .socio-fechas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 10px 0 4px; font-size: 15px; }
+  .socio-fechas span { display: block; font-size: 13px; color: var(--tinta-suave); }
+  .socio-fechas b { font-weight: 700; }
+  .estado-socio { flex: none; font: 700 15px var(--cond); padding: 3px 10px; border-radius: 12px; border: 1.5px solid var(--tinta); white-space: nowrap; }
+  .estado-socio.ACTIVO { background: var(--verde); }
+  .estado-socio.CADUCA_PRONTO { background: var(--mostaza); }
+  .estado-socio.CADUCADO { background: var(--rojo); color: #fff; }
+  .socio .botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .socio .botones .btn { height: 44px; font-size: 17px; box-shadow: 0 3px 0 var(--borde); }
+
   /* ---------- Etapa 6: caja ---------- */
   .totales { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
   .caja-tot { border: 2px solid var(--borde); border-radius: 12px; padding: 12px 14px; box-shadow: 0 4px 0 var(--borde); }
@@ -721,6 +750,24 @@
   <div id="fs-lista"></div>
 </section>
 
+<!-- Socios del Kids Club -->
+<section class="pantalla" id="p-socios">
+  <button class="volver" data-ir="inicio">‹ Inicio</button>
+  <h2>Socios Kids Club</h2>
+  <p class="intro">Cada cuota vale un año desde el día que se paga. Al cumplirse, deja de ser socio solo y paga la entrada normal.</p>
+  <div class="kpis socios" id="so-kpis"></div>
+  <div class="filtros" id="so-filtros">
+    <button class="filtro sel" data-f="vigentes">Socios activos</button>
+    <button class="filtro" data-f="CADUCA_PRONTO">Caducan pronto</button>
+    <button class="filtro" data-f="CADUCADO">Caducados</button>
+    <button class="filtro" data-f="todos">Todos</button>
+  </div>
+  <div class="buscador"><input id="so-q" type="search" placeholder="Buscar socio, adulto, teléfono o pulsera" autocomplete="off" aria-label="Buscar socio"></div>
+  <div id="so-lista"></div>
+  <button class="btn secundario" id="so-nuevo" style="margin-top:12px">Hacer socio a un niño</button>
+  <p class="intro" style="margin-top:8px">Búscalo en Nueva entrada y, al cobrar, pulsa «Hacer socio del Kids Club». También desde su ficha.</p>
+</section>
+
 <!-- Fiesta: detalle -->
 <section class="pantalla" id="p-fiesta">
   <button class="volver" id="fi-volver">‹ Fiestas</button>
@@ -1062,7 +1109,8 @@ function irInicio() {
     { ico: '📲', t: 'Enviar enlace de registro', d: 'Por WhatsApp, a un teléfono', ir: 'enlace' },
     { ico: '🎟️', t: 'Nueva entrada', d: 'Buscar al niño y cobrar', ir: 'entrada' },
     { ico: '📋', t: 'Entradas de hoy', d: 'Quién ha entrado y anulaciones', ir: 'hoy' },
-    { ico: '🎉', t: 'Fiestas de cumpleaños', d: 'Lista de niños de cada fiesta', ir: 'fiestas' }
+    { ico: '🎉', t: 'Fiestas de cumpleaños', d: 'Lista de niños de cada fiesta', ir: 'fiestas' },
+    { ico: '⭐', t: 'Socios Kids Club', d: 'Fechas de pago, caducidad y renovaciones', ir: 'socios' }
   ];
   if (personalSala) opciones.push({ ico: '💶', t: 'Caja de hoy', d: 'Efectivo, tarjeta y cierre del día', ir: 'caja' });
   if (u.rol === 'ADMIN') opciones.push(
@@ -1095,7 +1143,83 @@ document.addEventListener('click', e => {
   if (ir === 'enlace') abrirHojaEnlace();
   if (ir === 'qr') abrirQr();
   if (ir === 'fiestas') abrirFiestas();
+  if (ir === 'socios') abrirSocios();
 });
+
+// ---------- Socios del Kids Club ----------
+let sociosDatos = null;
+let sociosFiltro = 'vigentes';
+async function abrirSocios() {
+  mostrar('socios');
+  $('so-lista').innerHTML = '<p class="intro">Cargando…</p>';
+  try {
+    sociosDatos = await api('socios', { metodo: 'GET' });
+    pintarSocios();
+  } catch (e) { $('so-lista').innerHTML = `<p class="mensaje">${esc(e.message)}</p>`; }
+}
+const METODO_CORTO = { EFECTIVO: 'efectivo', TARJETA: 'tarjeta', SIN_COSTE: 'sin coste' };
+function textoEstadoSocio(s) {
+  if (s.estado === 'CADUCADO') return `Caducó hace ${-s.dias} ${s.dias === -1 ? 'día' : 'días'}`;
+  if (s.dias === 0) return 'Caduca hoy';
+  return s.estado === 'CADUCA_PRONTO' ? `Caduca en ${s.dias} ${s.dias === 1 ? 'día' : 'días'}` : `Quedan ${s.dias} días`;
+}
+function pintarSocios() {
+  const { socios, resumen } = sociosDatos;
+  $('so-kpis').innerHTML = `
+    <div class="kpi"><b>${resumen.activos}</b><span>socios activos</span></div>
+    <div class="kpi ${resumen.caducan_pronto ? 'atencion' : ''}"><b>${resumen.caducan_pronto}</b><span>caducan en ${sociosDatos.dias_aviso} días o menos</span></div>
+    <div class="kpi ${resumen.caducados ? 'malo' : ''}"><b>${resumen.caducados}</b><span>caducados sin renovar</span></div>
+    <div class="kpi"><b>${resumen.cuotas_anio}</b><span>cuotas cobradas en ${resumen.anio} (${euros(resumen.importe_anio)})</span></div>`;
+  document.querySelectorAll('#so-filtros .filtro').forEach(b => b.classList.toggle('sel', b.dataset.f === sociosFiltro));
+  const q = $('so-q').value.trim().toLowerCase();
+  const digitos = q.replace(/\D/g, '');
+  const lista = socios.filter(s =>
+    (sociosFiltro === 'todos' || (sociosFiltro === 'vigentes' ? s.estado !== 'CADUCADO' : s.estado === sociosFiltro)) &&
+    (!q || `${nombreCompleto(s.nino)} ${s.tutor ? nombreCompleto(s.tutor) : ''} ${s.nino.numero_pulsera || ''}`.toLowerCase().includes(q)
+        || (digitos.length >= 3 && (s.tutor?.telefono || '').replace(/\D/g, '').includes(digitos))));
+  const vacio = { vigentes: 'Todavía no hay socios activos.', CADUCA_PRONTO: 'Ningún socio caduca en los próximos días.', CADUCADO: 'No hay socios caducados.', todos: 'Todavía no hay socios.' };
+  $('so-lista').innerHTML = lista.length ? lista.map(s => {
+    const p = s.ultimo_pago;
+    const avisar = s.estado !== 'ACTIVO' && s.tutor;
+    return `<div class="socio ${s.estado}">
+      <div class="socio-cab"><div><b>${esc(nombreCompleto(s.nino))}</b>
+        <small>${textoEdad(s.nino.fecha_nacimiento)}${s.nino.numero_pulsera ? ` · Pulsera nº ${esc(s.nino.numero_pulsera)}` : ' · Sin pulsera'}</small>
+        ${s.tutor ? `<small>${esc(s.tutor.parentesco || 'Adulto')}: ${esc(nombreCompleto(s.tutor))}, ${esc(telefonoBonito(s.tutor.telefono))}</small>` : ''}</div>
+        <span class="estado-socio ${s.estado}">${textoEstadoSocio(s)}</span></div>
+      <div class="socio-fechas">
+        <div><span>Socio desde</span><b>${fechaDMY(s.socio_desde)}</b></div>
+        <div><span>${s.estado === 'CADUCADO' ? 'Caducó el' : 'Válido hasta'}</span><b>${fechaDMY(s.hasta)}</b></div>
+        <div><span>Último pago</span><b>${p ? fechaDMY(p.fecha) : 'Sin ticket'}</b></div>
+        <div><span>Importe</span><b>${p && p.importe !== null ? `${euros(p.importe)} (${METODO_CORTO[p.metodo] || p.metodo})` : '—'}</b></div>
+        ${s.cuotas_pagadas > 1 ? `<div style="grid-column:1/-1"><span>Cuotas pagadas</span><b>${s.cuotas_pagadas} (renovado ${s.cuotas_pagadas - 1} ${s.cuotas_pagadas === 2 ? 'vez' : 'veces'})</b></div>` : ''}
+      </div>
+      <div class="botones">
+        <button class="btn secundario" data-socio-ficha="${s.nino.id}">${s.estado === 'ACTIVO' ? 'Ver ficha' : 'Renovar'}</button>
+        ${avisar ? `<a class="btn secundario" href="${esc(enlaceAvisoSocio(s))}" target="_blank" rel="noopener" aria-label="Avisar por WhatsApp a ${esc(s.tutor.nombre)}">Avisar 📲</a>`
+          : s.tutor ? `<a class="btn secundario" href="tel:${esc(s.tutor.telefono)}">Llamar</a>` : ''}
+      </div></div>`;
+  }).join('') : `<p class="intro">${q ? `Ningún socio coincide con «${esc($('so-q').value.trim())}».` : vacio[sociosFiltro]}</p>`;
+}
+// Recordatorio de renovación por WhatsApp
+function enlaceAvisoSocio(s) {
+  const nombre = s.nino.nombre;
+  const texto = s.estado === 'CADUCADO'
+    ? `Hola ${s.tutor.nombre}, la cuota de ${nombre} en el Brooklyn Kids Club caducó el ${fechaDMY(s.hasta)}. Cuando vengáis a la ludoteca podéis renovarla y seguir disfrutando de las ventajas de socio. ¡Os esperamos! ⭐`
+    : `Hola ${s.tutor.nombre}, la cuota de ${nombre} en el Brooklyn Kids Club caduca el ${fechaDMY(s.hasta)}. Si la renováis antes, la nueva empieza al acabar la actual, sin perder ningún día. ¡Os esperamos! ⭐`;
+  return `https://wa.me/${soloDigitos(s.tutor.telefono)}?text=${encodeURIComponent(texto)}`;
+}
+$('so-filtros').onclick = e => {
+  const b = e.target.closest('[data-f]'); if (!b || !sociosDatos) return;
+  sociosFiltro = b.dataset.f; pintarSocios();
+};
+$('so-q').oninput = () => { if (sociosDatos) pintarSocios(); };
+$('so-lista').onclick = e => {
+  const b = e.target.closest('[data-socio-ficha]'); if (!b) return;
+  fichaDesdeSocios = true;
+  $('f-volver').textContent = '‹ Volver a socios';
+  abrirFicha(Number(b.dataset.socioFicha));
+};
+$('so-nuevo').onclick = abrirEntrada;
 
 // ---------- Usuarios ----------
 async function abrirUsuarios() {
@@ -1180,7 +1304,7 @@ function textoEdad(fecha) {
 
 // ---------- Buscar ----------
 function abrirEntrada() {
-  seleccion.clear(); resultados = []; tutorElegido = null; llegadaActual = null; tutoresExtra.clear();
+  seleccion.clear(); resultados = []; tutorElegido = null; llegadaActual = null; tutoresExtra.clear(); cobroCuotas.clear();
   $('e-q').value = '';
   pintarResultados(); pintarBarra();
   mostrar('entrada');
@@ -1317,7 +1441,15 @@ function añadirBloqueNino() {
     <div class="campo"><label>Apellidos</label><input class="n-apellidos" autocomplete="off"></div>
     <div class="campo"><label>Fecha de nacimiento</label><input class="n-fecha" type="date"></div>
     <div class="campo"><label>Avisos</label><textarea class="n-obs" placeholder="Alergias, quién no puede recogerlo…"></textarea></div>
-    <label class="interruptor peq"><input type="checkbox" class="n-acomp"> No es su hijo/a: solo lo acompaña hoy</label>`;
+    <label class="interruptor peq"><input type="checkbox" class="n-acomp"> No es su hijo/a: solo lo acompaña hoy</label>
+    <div class="socio-alta">
+      <label class="interruptor peq"><input type="checkbox" class="n-socio"> ⭐ Hacer socio del Kids Club (se cobra al guardar)</label>
+      <div class="campo n-pulsera-wrap" hidden><label>Número de pulsera</label><input class="n-pulsera" autocomplete="off"></div>
+    </div>`;
+  div.querySelector('.n-socio').onchange = e => {
+    div.querySelector('.n-pulsera-wrap').hidden = !e.target.checked;
+    if (e.target.checked) div.querySelector('.n-pulsera').focus();
+  };
   div.querySelector('.quitar').onclick = () => { div.remove(); renumerarNinos(); };
   $('a-ninos').appendChild(div);
   renumerarNinos();
@@ -1342,6 +1474,16 @@ $('a-guardar').onclick = async () => {
     fecha_nacimiento: b.querySelector('.n-fecha').value, observaciones: b.querySelector('.n-obs').value,
     acompanado: b.querySelector('.n-acomp').checked
   }));
+  // Niños que se hacen socios: se cobra la cuota junto con la entrada
+  const socios = [...$('a-ninos').children].map(b => ({
+    socio: b.querySelector('.n-socio').checked, pulsera: b.querySelector('.n-pulsera').value.trim(),
+    nombre: b.querySelector('.n-nombre').value.trim(), fecha: b.querySelector('.n-fecha').value
+  }));
+  const sinPulsera = socios.findIndex(x => x.socio && !x.pulsera);
+  if (sinPulsera >= 0) {
+    $('a-msg').textContent = `Escribe el número de pulsera del niño ${sinPulsera + 1} para hacerlo socio.`;
+    $('a-ninos').children[sinPulsera].querySelector('.n-pulsera').focus(); return;
+  }
   const hayAcompanados = ninos.some(n => n.acompanado);
   if (hayAcompanados && tutor.apellidos.trim().length < 2) {
     $('a-msg').textContent = 'Trae a niños que no son suyos: escribe los apellidos del adulto.'; $('a-apellidos').focus(); return;
@@ -1364,6 +1506,11 @@ $('a-guardar').onclick = async () => {
     }
     // Se suman a los que ya estaban elegidos (por ejemplo, su hijo + un amigo nuevo)
     r.ninos.forEach(n => seleccion.set(n.id, n));
+    // Los marcados como socio pasan al cobro con su cuota y su pulsera
+    socios.filter(x => x.socio).forEach(x => {
+      const n = r.ninos.find(k => k.nombre.trim().toLowerCase() === x.nombre.toLowerCase() && k.fecha_nacimiento === x.fecha);
+      if (n) cobroCuotas.set(n.id, x.pulsera);
+    });
     resultados = r.ninos;
     if (r.tutor) tutoresExtra.set(r.tutor.id, { ...r.tutor, parentesco: null });
     tutorElegido = r.tutor_id;
@@ -1403,20 +1550,42 @@ function abrirCobro() {
   mostrar('cobro');
   // Entradas que se pueden elegir (se recargan por si el administrador ha cambiado precios)
   api('entradas?tarifas=1', { metodo: 'GET' })
-    .then(r => { tarifasEntrada = r.tarifas; if ($('p-cobro').classList.contains('activa')) pintarCobro(); })
+    .then(r => { tarifasEntrada = r.tarifas; precioCuota = r.cuota_socio; if ($('p-cobro').classList.contains('activa')) pintarCobro(); })
     .catch(() => {});
 }
 
 let tarifasEntrada = null;          // [{ codigo, nombre, precio }] que se pueden elegir al cobrar
 const cobroTarifas = new Map();      // niño → tarifa elegida a mano
+let precioCuota = null;              // cuota anual del Kids Club
+const cobroCuotas = new Map();       // niño → pulsera: se hace socio (o renueva) en este cobro
 
+// ¿Puede hacerse socio en este cobro? Si no lo es, o si le quedan 30 días o menos
+const diasSocio = n => n.socio_hasta ? diasEntre(hoyLocal(), n.socio_hasta) : null;
+const puedeCuota = n => !n.es_socio || (diasSocio(n) !== null && diasSocio(n) <= 30);
+// Tarifa que le toca: si se hace socio ahora, la de socio de hoy
+function tarifaAuto(n) {
+  if (cobroCuotas.has(n.id) && !n.es_socio && (n.tarifa_codigo || '').startsWith('ENTRADA_')) {
+    const t = (tarifasEntrada || []).find(x => x.codigo === n.tarifa_codigo.replace('ENTRADA_', 'SOCIO_'));
+    if (t) return { codigo: t.codigo, nombre: t.nombre, precio: t.precio };
+  }
+  return { codigo: n.tarifa_codigo, nombre: n.tarifa_nombre, precio: n.precio };
+}
 // Tarifa que se va a cobrar a un niño: la elegida a mano o la que le toca
 function tarifaDe(n) {
-  const cod = cobroTarifas.get(n.id) || n.tarifa_codigo;
+  const auto = tarifaAuto(n);
+  const cod = cobroTarifas.get(n.id) || auto.codigo;
   const t = (tarifasEntrada || []).find(x => x.codigo === cod);
-  return t && cod !== n.tarifa_codigo
+  return t && cod !== auto.codigo
     ? { codigo: t.codigo, nombre: t.nombre, precio: t.precio, cambiada: true }
-    : { codigo: n.tarifa_codigo, nombre: n.tarifa_nombre, precio: n.precio, cambiada: false };
+    : { ...auto, cambiada: false };
+}
+const totalCuotas = () => [...cobroCuotas.keys()].filter(id => seleccion.has(id)).length * (precioCuota || 0);
+// Periodo que cubriría la cuota: un año desde hoy, o desde el día siguiente al fin de la que tiene
+function periodoCuota(n) {
+  const sumar = (f, d) => { const x = new Date(f + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + d); return x.toISOString().slice(0, 10); };
+  const desde = n.socio_hasta && n.socio_hasta >= hoyLocal() ? sumar(n.socio_hasta, 1) : hoyLocal();
+  const fin = new Date(desde + 'T12:00:00Z'); fin.setUTCFullYear(fin.getUTCFullYear() + 1);
+  return { desde, hasta: sumar(fin.toISOString().slice(0, 10), -1) };
 }
 
 function pintarCobro() {
@@ -1433,14 +1602,29 @@ function pintarCobro() {
   const ninos = [...seleccion.values()];
   $('c-lineas').innerHTML = ninos.map(n => {
     const t = tarifaDe(n);
-    const opciones = (tarifasEntrada || []).some(x => x.codigo === n.tarifa_codigo)
+    const auto = tarifaAuto(n);
+    const opciones = (tarifasEntrada || []).some(x => x.codigo === auto.codigo)
       ? tarifasEntrada
-      : [{ codigo: n.tarifa_codigo, nombre: n.tarifa_nombre, precio: n.precio }, ...(tarifasEntrada || [])];
+      : [auto, ...(tarifasEntrada || [])];
     const selector = tarifasEntrada
       ? `<select class="sel-tarifa ${t.cambiada ? 'cambiada' : ''}" data-nino="${n.id}" aria-label="Entrada de ${esc(n.nombre)}">
-          ${opciones.map(o => `<option value="${esc(o.codigo)}" ${o.codigo === t.codigo ? 'selected' : ''}>${esc(o.nombre)}, ${o.precio === 0 ? 'gratis' : euros(o.precio)}${o.codigo === n.tarifa_codigo ? ' (la que toca)' : ''}</option>`).join('')}
+          ${opciones.map(o => `<option value="${esc(o.codigo)}" ${o.codigo === t.codigo ? 'selected' : ''}>${esc(o.nombre)}, ${o.precio === 0 ? 'gratis' : euros(o.precio)}${o.codigo === auto.codigo ? ' (la que toca)' : ''}</option>`).join('')}
         </select>`
       : `<small>${esc(t.nombre || '')}</small>`;
+    // Kids Club: hacerse socio (o renovar) en este mismo cobro
+    let club = '';
+    if (cobroCuotas.has(n.id)) {
+      const per = periodoCuota(n);
+      club = `<div class="cuota-cobro">
+        <div class="cab"><span>⭐ Cuota Kids Club${n.es_socio ? ' (renovación)' : ''}</span><span>${precioCuota === null ? '' : euros(precioCuota)}</span></div>
+        <small>Socio del ${fechaDMY(per.desde)} al ${fechaDMY(per.hasta)}${n.es_socio ? ', sin perder días' : ''}.</small>
+        ${n.numero_pulsera
+          ? `<small>Pulsera nº <b>${esc(n.numero_pulsera)}</b></small>`
+          : `<div class="campo"><label for="cp-${n.id}">Número de pulsera</label><input id="cp-${n.id}" class="c-pulsera" data-nino="${n.id}" value="${esc(cobroCuotas.get(n.id) || '')}" autocomplete="off"></div>`}
+        <button class="enlace" data-quitar-cuota="${n.id}">Quitar la cuota</button></div>`;
+    } else if (puedeCuota(n)) {
+      club = `<button class="btn-club" data-cuota="${n.id}">⭐ ${n.es_socio ? `Renovar cuota (caduca el ${fechaDMY(n.socio_hasta)})` : 'Hacer socio del Kids Club'}${precioCuota === null ? '' : ` · ${euros(precioCuota)}`}</button>`;
+    }
     const rel = tutorElegido ? relacionCon(n, tutorElegido) : null;
     const relTxt = !tutorElegido ? ''
       : rel ? `<span class="rel">De su familia${rel.parentesco ? ` (${esc(rel.parentesco.toLowerCase())})` : ''}</span>`
@@ -1449,17 +1633,18 @@ function pintarCobro() {
       <div><b>${esc(nombreCompleto(n))}</b>${relTxt}
       ${n.entrada_hoy ? `<small style="color:var(--rojo)">Ya entró hoy a las ${hora(n.entrada_hoy)}</small>` : ''}</div>
       <span class="precio">${t.precio === 0 ? 'Gratis' : euros(t.precio)}</span>
-      ${selector}</div>`;
+      ${selector}${club}</div>`;
   }).join('');
 
   const pedir = faltanApellidos();
   $('c-apellidos-wrap').hidden = !pedir;
   if (pedir) $('c-apellidos-label').textContent = `Apellidos de ${tutores.find(t => t.id === tutorElegido).nombre}`;
 
-  const total = ninos.reduce((s, n) => s + tarifaDe(n).precio, 0);
-  const debido = ninos.reduce((s, n) => s + n.precio, 0);
+  const entradas = ninos.reduce((s, n) => s + tarifaDe(n).precio, 0);
+  const debido = ninos.reduce((s, n) => s + tarifaAuto(n).precio, 0);
+  const total = entradas + totalCuotas();
   $('c-total').textContent = euros(total);
-  $('c-nota-wrap').hidden = !(total < debido);
+  $('c-nota-wrap').hidden = !(entradas < debido);
   const invitacion = ninos.some(n => tarifaDe(n).codigo === 'INVITACION');
   $('c-pago').innerHTML = total > 0
     ? `<div class="pago"><button class="btn efectivo" data-pago="EFECTIVO">Efectivo</button><button class="btn tarjeta" data-pago="TARJETA">Tarjeta</button></div>`
@@ -1470,7 +1655,7 @@ $('c-lineas').addEventListener('change', e => {
   const s = e.target.closest('.sel-tarifa'); if (!s) return;
   const id = Number(s.dataset.nino);
   const n = seleccion.get(id);
-  if (s.value === n.tarifa_codigo) cobroTarifas.delete(id); else cobroTarifas.set(id, s.value);
+  if (s.value === tarifaAuto(n).codigo) cobroTarifas.delete(id); else cobroTarifas.set(id, s.value);
   pintarCobro();
   if (!$('c-nota-wrap').hidden) $('c-nota').focus();
 });
@@ -1479,6 +1664,21 @@ $('c-tutores').onclick = e => {
   const b = e.target.closest('.tutor-op'); if (!b) return;
   tutorElegido = Number(b.dataset.t); pintarCobro();
 };
+// Hacer socio / quitar la cuota
+$('c-lineas').addEventListener('click', e => {
+  const h = e.target.closest('[data-cuota]');
+  const q = e.target.closest('[data-quitar-cuota]');
+  if (h) {
+    const id = Number(h.dataset.cuota);
+    cobroCuotas.set(id, ''); cobroTarifas.delete(id); pintarCobro();
+    setTimeout(() => $('cp-' + id)?.focus(), 50);
+  }
+  if (q) { const id = Number(q.dataset.quitarCuota); cobroCuotas.delete(id); cobroTarifas.delete(id); pintarCobro(); }
+});
+// La pulsera se guarda al escribirla (sin repintar, para no perder el foco)
+$('c-lineas').addEventListener('input', e => {
+  const i = e.target.closest('.c-pulsera'); if (i) cobroCuotas.set(Number(i.dataset.nino), i.value.trim());
+});
 // Añadir a otro niño (por ejemplo, el amigo de su hijo): vuelve al buscador sin perder lo elegido
 $('c-mas-nino').onclick = () => {
   $('e-q').value = ''; resultados = [];
@@ -1493,10 +1693,16 @@ $('c-pago').onclick = async e => {
     $('c-msg').textContent = 'Trae a niños que no son de su familia: escribe sus apellidos.'; $('c-apellidos').focus(); return;
   }
   const ninos = [...seleccion.values()];
-  const total = ninos.reduce((s, n) => s + tarifaDe(n).precio, 0);
-  const debido = ninos.reduce((s, n) => s + n.precio, 0);
+  const entradas = ninos.reduce((s, n) => s + tarifaDe(n).precio, 0);
+  const debido = ninos.reduce((s, n) => s + tarifaAuto(n).precio, 0);
+  const total = entradas + totalCuotas();
   const nota = $('c-nota').value.trim();
-  if (total < debido && nota.length < 3) {
+  const cuotas = ninos.filter(n => cobroCuotas.has(n.id)).map(n => ({ nino_id: n.id, numero_pulsera: n.numero_pulsera ? null : cobroCuotas.get(n.id) }));
+  const falta = ninos.find(n => cobroCuotas.has(n.id) && !n.numero_pulsera && !cobroCuotas.get(n.id));
+  if (falta) {
+    $('c-msg').textContent = `Escribe el número de pulsera de ${falta.nombre} para hacerlo socio.`; $('cp-' + falta.id)?.focus(); return;
+  }
+  if (entradas < debido && nota.length < 3) {
     $('c-msg').textContent = 'Escribe el motivo de la invitación o del descuento.'; $('c-nota').focus(); return;
   }
   // Efectivo: billetero para calcular el cambio
@@ -1506,10 +1712,12 @@ $('c-pago').onclick = async e => {
   try {
     const r = await api('entradas', { datos: {
       tutor_id: tutorElegido, nino_ids: [...seleccion.keys()], metodo_pago: b.dataset.pago, llegada_id: llegadaActual,
-      tarifas: ninos.map(n => cobroTarifas.get(n.id) || null), nota: total < debido ? nota : null,
-      tutor_apellidos: faltanApellidos() ? $('c-apellidos').value.trim() : null
+      tarifas: ninos.map(n => cobroTarifas.get(n.id) || null), nota: entradas < debido ? nota : null,
+      tutor_apellidos: faltanApellidos() ? $('c-apellidos').value.trim() : null,
+      cuotas
     } });
     llegadaActual = null;
+    cobroCuotas.clear();
     ultimoTicket = r.ticket;
     pintarHecho();
     mostrar('hecho');
@@ -1595,11 +1803,13 @@ function htmlTicket(t) {
 function pintarHecho() {
   const t = ultimoTicket;
   const codigos = t.lineas.map(l => l.tarifa_codigo);
+  const conEntrada = codigos.some(c => c !== 'CUOTA_SOCIO' && c !== 'REPOSICION_PULSERA');
   $('k-titulo').textContent = t.anulado ? 'Ticket anulado'
+    : codigos.includes('CUOTA_SOCIO') && conEntrada ? 'Entrada registrada. ¡Ya es socio del Kids Club!'
     : codigos.includes('CUOTA_SOCIO') ? '¡Ya es socio del Kids Club!'
     : codigos.includes('REPOSICION_PULSERA') ? 'Pulsera repuesta'
     : 'Entrada registrada';
-  const esServicio = codigos.some(c => c === 'CUOTA_SOCIO' || c === 'REPOSICION_PULSERA');
+  const esServicio = !conEntrada;
   $('k-ficha').style.display = esServicio && fichaActual ? '' : 'none';
   $('k-titulo').classList.toggle('anulado', t.anulado);
   $('k-ticket').innerHTML = htmlTicket(t);
@@ -1935,7 +2145,13 @@ function pintarFicha() {
 }
 
 let fichaDesdeStats = false;
+let fichaDesdeSocios = false;
 $('f-volver').onclick = () => {
+  if (fichaDesdeSocios) {
+    fichaDesdeSocios = false;
+    $('f-volver').textContent = '‹ Volver a la búsqueda';
+    abrirSocios(); return;
+  }
   if (fichaDesdeStats) {
     fichaDesdeStats = false;
     $('f-volver').textContent = '‹ Volver a la búsqueda';
